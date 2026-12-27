@@ -2,7 +2,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 5.70.0"
+      version = "~> 5.72.1"
     }
   }
 
@@ -90,7 +90,8 @@ variable "sheets_email" {
 
 //https://github.com/terraform-aws-modules/terraform-aws-lambda/tree/v6.0.0
 module "bot_handler" {
-  source = "terraform-aws-modules/lambda/aws"
+  source  = "terraform-aws-modules/lambda/aws"
+  version = "7.14.0"
 
   function_name              = format("%s-acnil-bot", terraform.workspace)
   description                = "Function to control acnil bot"
@@ -119,7 +120,8 @@ module "bot_handler" {
 
 
 module "audit_handler" {
-  source = "terraform-aws-modules/lambda/aws"
+  source  = "terraform-aws-modules/lambda/aws"
+  version = "7.14.0"
 
   function_name = format("%s-audit-acnil-bot", terraform.workspace)
   description   = "Function to monitor audit"
