@@ -61,7 +61,7 @@ func main() {
 		logrus.Fatal("AUDIT_SHEET_ID must be defined")
 	}
 	juegatronSheetID := os.Getenv("JUEGATRON_SHEET_ID")
-	if auditSheetID == "" {
+	if juegatronSheetID == "" {
 		logrus.Fatal("JUEGATRON_SHEET_ID must be defined")
 	}
 

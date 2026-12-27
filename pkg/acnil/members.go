@@ -7,7 +7,6 @@ import (
 	"strings"
 
 	"github.com/acnil/acnil-bot/pkg/sheetsparser"
-	"github.com/sirupsen/logrus"
 	"google.golang.org/api/sheets/v4"
 	tele "gopkg.in/telebot.v3"
 )
@@ -113,7 +112,7 @@ func (db *SheetMembersDatabase) Get(ctx context.Context, telegramID int64) (*Mem
 func (db *SheetMembersDatabase) List(ctx context.Context) ([]Member, error) {
 	resp, err := db.SRV.Spreadsheets.Values.Get(db.SheetID, db.fullReadRange()).Do()
 	if err != nil {
-		logrus.Fatalf("Unable to retrieve data from sheet: %v", err)
+		return nil, fmt.Errorf("unable to retrieve data from sheet, %w", err)
 	}
 	members := []Member{}
 
@@ -143,7 +142,7 @@ func (db *SheetMembersDatabase) Append(ctx context.Context, member Member) error
 
 	_, err = db.SRV.Spreadsheets.Values.Append(db.SheetID, db.fullReadRange(), &sheets.ValueRange{Values: [][]interface{}{values}}).ValueInputOption("USER_ENTERED").Do()
 	if err != nil {
-		logrus.Fatalf("Unable to append data to sheet: %v", err)
+		return fmt.Errorf("unable to append data to sheet, %w", err)
 	}
 	return nil
 }

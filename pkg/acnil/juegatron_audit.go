@@ -6,7 +6,6 @@ import (
 	"time"
 
 	"github.com/acnil/acnil-bot/pkg/sheetsparser"
-	"github.com/sirupsen/logrus"
 	"google.golang.org/api/sheets/v4"
 )
 
@@ -74,7 +73,7 @@ func NewJuegatronSheetAuditDatabase(srv *sheets.Service, sheetID string) *Juegat
 func (db *JuegatronSheetAuditDatabase) List(ctx context.Context) ([]JuegatronAuditEntry, error) {
 	resp, err := db.SRV.Spreadsheets.Values.Get(db.SheetID, db.fullReadRange()).Do()
 	if err != nil {
-		logrus.Fatalf("Unable to retrieve data from sheet: %v", err)
+		return nil, fmt.Errorf("unable to retrieve data from sheet, %w", err)
 	}
 	games := []JuegatronAuditEntry{}
 

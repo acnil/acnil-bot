@@ -54,7 +54,7 @@ func (db *SheetGameDatabase) Get(ctx context.Context, id string, name string) (*
 func (db *SheetGameDatabase) List(ctx context.Context) ([]Game, error) {
 	resp, err := db.SRV.Spreadsheets.Values.Get(db.SheetID, db.fullReadRange()).Do()
 	if err != nil {
-		logrus.Fatalf("Unable to retrieve data from sheet: %v", err)
+		return nil, fmt.Errorf("unable to retrieve data from sheet, %w", err)
 	}
 	games := []Game{}
 
